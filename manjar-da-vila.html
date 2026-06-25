@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manjar da Vila – Cascais</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean:    #1C3A4A;
+      --sand:     #E8DCC8;
+      --salt:     #F5F1EA;
+      --terracotta: #B85C38;
+      --olive:    #5C6B3A;
+      --ink:      #1A1A18;
+      --mist:     #9BA8A0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--salt);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(28,58,74,0.96);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--sand);
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--ocean);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative wave lines */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -30deg,
+          transparent,
+          transparent 60px,
+          rgba(255,255,255,0.025) 60px,
+          rgba(255,255,255,0.025) 61px
+        );
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 400;
+      color: var(--sand);
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #fff;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--mist);
+      max-width: 420px;
+      margin: 1.5rem auto 3rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 0.85rem 2.4rem;
+      background: var(--terracotta);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { background: #9e4c2e; transform: translateY(-1px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--mist); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--terracotta), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--sand); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-text p {
+      color: #444;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .stat {
+      padding: 1.8rem;
+      background: var(--salt);
+      border-top: 3px solid var(--terracotta);
+    }
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--ocean);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    /* ── MENU ── */
+    .menu { background: var(--salt); }
+    .menu-intro {
+      max-width: 560px;
+      margin-bottom: 3.5rem;
+    }
+    .menu-intro p { color: #555; line-height: 1.8; font-weight: 300; }
+
+    .menu-categories {
+      display: flex; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+    }
+    .cat-btn {
+      padding: 0.5rem 1.4rem;
+      border: 1px solid var(--ocean);
+      background: transparent;
+      color: var(--ocean);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--ocean);
+      color: var(--sand);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px;
+      background: #d6cfc2;
+    }
+    .menu-item {
+      background: var(--salt);
+      padding: 1.8rem;
+      transition: background 0.2s;
+    }
+    .menu-item:hover { background: #eee9df; }
+    .menu-item-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    .menu-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ocean);
+      line-height: 1.3;
+      max-width: 200px;
+    }
+    .menu-item-price {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--terracotta);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+    .menu-item-desc {
+      font-size: 0.88rem;
+      color: var(--mist);
+      line-height: 1.6;
+    }
+    .menu-note {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--mist);
+      font-style: italic;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--ocean); }
+    .reviews .section-title { color: var(--sand); }
+    .reviews .section-label { color: var(--terracotta); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem;
+      position: relative;
+    }
+    .review-stars {
+      color: var(--terracotta);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--sand);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .review-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .reviews-badge {
+      margin-top: 3rem;
+      display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .badge {
+      display: flex; align-items: center; gap: 0.8rem;
+      color: var(--sand);
+    }
+    .badge-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+    .badge-label { font-size: 0.8rem; color: var(--mist); line-height: 1.4; }
+    .badge-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.15); }
+
+    /* ── VISIT ── */
+    .visit { background: var(--sand); }
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .info-block { margin-bottom: 2.5rem; }
+    .info-block h3 {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+    }
+    .info-block p, .info-block a {
+      font-size: 1rem;
+      color: var(--ocean);
+      line-height: 1.8;
+      font-weight: 300;
+      text-decoration: none;
+    }
+    .info-block a:hover { text-decoration: underline; }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.3rem 1.5rem;
+    }
+    .hours-day { font-weight: 500; color: var(--ink); font-size: 0.95rem; }
+    .hours-time { color: var(--mist); font-size: 0.95rem; }
+
+    .map-placeholder {
+      background: var(--ocean);
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--sand);
+    }
+    .map-pin {
+      font-size: 2.5rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .map-address {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      text-align: center;
+      line-height: 1.6;
+      color: var(--sand);
+      opacity: 0.85;
+    }
+    .map-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--sand);
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .map-link:hover { background: var(--sand); color: var(--ocean); }
+
+    /* ── PAYMENT PILLS ── */
+    .payment-pills { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; }
+    .pill {
+      padding: 0.35rem 0.9rem;
+      background: var(--ocean);
+      color: var(--sand);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      border-radius: 2px;
+    }
+
+    /* ── RESERVATION ── */
+    .reservation {
+      background: var(--terracotta);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .reservation .section-label { color: rgba(255,255,255,0.6); }
+    .reservation .section-title { color: #fff; margin-bottom: 0.8rem; }
+    .reservation p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-size: 1rem; }
+    .reservation-btn {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background: #fff;
+      color: var(--terracotta);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+    .reservation-btn:hover { transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--mist);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+    footer a { color: var(--mist); text-decoration: none; }
+    footer a:hover { color: var(--sand); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid, .visit-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      section { padding: 4rem 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Manjar da Vila</div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre Nós</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Avaliações</a></li>
+    <li><a href="#visit">Visitar</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Cascais, Portugal</p>
+  <h1>Cozinha<br><em>de alma</em><br>portuguesa</h1>
+  <p class="hero-tagline">Uma tasca familiar no coração de Cascais. Marisco fresco, sabores tradicionais e um acolhimento que fica na memória.</p>
+  <a href="#reservar" class="hero-cta">Reservar Mesa</a>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>descobrir</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">A Nossa História</p>
+        <h2 class="section-title">Um restaurante de família, com sabor a casa</h2>
+        <p>O Manjar da Vila nasceu da paixão pela cozinha portuguesa genuína — sem truques, sem modas. O marisco chega fresco todos os dias, o bacalhau é preparado como manda a tradição, e cada prato conta uma história.</p>
+        <p>Num espaço acolhedor e tranquilo, longe da azáfama turística, a dona cozinha e o marido serve — uma equipa pequena, mas cheia de coração. Os clientes voltam sempre, e isso diz tudo.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">4.7</div>
+          <div class="stat-label">Estrelas no TripAdvisor</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">#11</div>
+          <div class="stat-label">Em 638 restaurantes em Cascais</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">9.1</div>
+          <div class="stat-label">Pontuação no TheFork</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">218+</div>
+          <div class="stat-label">Avaliações positivas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-intro">
+      <p class="section-label">O que servimos</p>
+      <h2 class="section-title">Menu</h2>
+      <p>O menu muda com as estações e o que o mar oferece. Abaixo encontra alguns dos nossos pratos mais apreciados — pergunte-nos sempre o prato do dia.</p>
+    </div>
+
+    <div class="menu-categories">
+      <button class="cat-btn active" onclick="filterMenu('all', this)">Tudo</button>
+      <button class="cat-btn" onclick="filterMenu('entradas', this)">Entradas</button>
+      <button class="cat-btn" onclick="filterMenu('peixe', this)">Peixe & Marisco</button>
+      <button class="cat-btn" onclick="filterMenu('carne', this)">Carne</button>
+      <button class="cat-btn" onclick="filterMenu('sobremesa', this)">Sobremesas</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      <div class="menu-item" data-cat="entradas">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Amêijoas à Bulhão Pato</div>
+          <div class="menu-item-price">€12</div>
+        </div>
+        <div class="menu-item-desc">Amêijoas frescas com azeite, alho, coentros e sumo de limão. Um clássico português.</div>
+      </div>
+      <div class="menu-item" data-cat="entradas">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Gambas ao Alho</div>
+          <div class="menu-item-price">€14</div>
+        </div>
+        <div class="menu-item-desc">Gambas salteadas com azeite e alho. Simples, frescas e irresistíveis.</div>
+      </div>
+      <div class="menu-item" data-cat="peixe">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Polvo Grelhado</div>
+          <div class="menu-item-price">€18</div>
+        </div>
+        <div class="menu-item-desc">Polvo grelhado na perfeição, servido com batata a murro e grelos. O prato mais pedido da casa.</div>
+      </div>
+      <div class="menu-item" data-cat="peixe">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Bacalhau à Brás</div>
+          <div class="menu-item-price">€16</div>
+        </div>
+        <div class="menu-item-desc">Bacalhau desfiado com ovos, batata palha e azeitonas. Tradição portuguesa no prato.</div>
+      </div>
+      <div class="menu-item" data-cat="peixe">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Robalo Grelhado</div>
+          <div class="menu-item-price">€19</div>
+        </div>
+        <div class="menu-item-desc">Peixe fresco do dia, grelhado simples com azeite e limão. Acompanha salada e batata.</div>
+      </div>
+      <div class="menu-item" data-cat="peixe">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Lulas Grelhadas</div>
+          <div class="menu-item-price">€15</div>
+        </div>
+        <div class="menu-item-desc">Lulas frescas na grelha, temperadas com azeite, alho e salsa. Leveza e sabor em cada garfada.</div>
+      </div>
+      <div class="menu-item" data-cat="carne">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Bife da Vazia</div>
+          <div class="menu-item-price">€17</div>
+        </div>
+        <div class="menu-item-desc">Bife grelhado com batatas fritas e ovo estrelado. Para quem prefere terra a mar.</div>
+      </div>
+      <div class="menu-item" data-cat="peixe">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Prato do Dia</div>
+          <div class="menu-item-price">€8.50</div>
+        </div>
+        <div class="menu-item-desc">Almoço completo com sopa, prato principal e bebida. O melhor preço de Cascais para comida feita com amor.</div>
+      </div>
+      <div class="menu-item" data-cat="sobremesa">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Mousse de Chocolate</div>
+          <div class="menu-item-price">€5</div>
+        </div>
+        <div class="menu-item-desc">Mousse caseira, densa e cremosa. Segundo os nossos clientes, imperdível.</div>
+      </div>
+      <div class="menu-item" data-cat="sobremesa">
+        <div class="menu-item-header">
+          <div class="menu-item-name">Cheesecake da Casa</div>
+          <div class="menu-item-price">€5</div>
+        </div>
+        <div class="menu-item-desc">Cheesecake feito pela dona do restaurante, com frutos vermelhos frescos.</div>
+      </div>
+    </div>
+    <p class="menu-note">* O menu varia consoante a disponibilidade e a época. Pergunte-nos sempre o prato do dia e as especialidades da semana.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <p class="section-label">O que dizem os clientes</p>
+    <h2 class="section-title" style="color: var(--sand)">Avaliações</h2>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Facilmente a melhor refeição que tivemos em Cascais. Marisco fresco, serviço atencioso e preços muito razoáveis. Voltámos três vezes na mesma semana."</p>
+        <p class="review-author">— Visitante, TripAdvisor</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Um espaço pequeno que parece uma casa de família. A comida é deliciosa, o ambiente é tranquilo e o serviço é caloroso. Uma joia escondida em Cascais."</p>
+        <p class="review-author">— Cliente habitual, Google</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Sou português e posso dizer: este restaurante é mesmo autêntico. A comida é tradicional e sabe mesmo bem. Recomendo a qualquer pessoa que queira provar a verdadeira cozinha portuguesa."</p>
+        <p class="review-author">— Cliente português, TheFork</p>
+      </div>
+    </div>
+
+    <div class="reviews-badge">
+      <div class="badge">
+        <div class="badge-number">4.7</div>
+        <div class="badge-label">TripAdvisor<br>Rating</div>
+      </div>
+      <div class="badge-divider"></div>
+      <div class="badge">
+        <div class="badge-number">#11</div>
+        <div class="badge-label">de 638<br>restaurantes em Cascais</div>
+      </div>
+      <div class="badge-divider"></div>
+      <div class="badge">
+        <div class="badge-number">9.1</div>
+        <div class="badge-label">TheFork<br>Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="container">
+    <div class="visit-grid">
+      <div>
+        <p class="section-label">Venha visitar-nos</p>
+        <h2 class="section-title">Como chegar & Horários</h2>
+
+        <div class="info-block">
+          <h3>Morada</h3>
+          <p>Rua Alexandre Herculano 149A<br>2750-284 Cascais, Portugal</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Horário de Funcionamento</h3>
+          <div class="hours-grid">
+            <span class="hours-day">Segunda</span><span class="hours-time">12h–15h &nbsp; 19h–23h</span>
+            <span class="hours-day">Terça</span><span class="hours-time">12h–15h &nbsp; 19h–23h</span>
+            <span class="hours-day">Quarta</span><span class="hours-time">12h–15h &nbsp; 19h–23h</span>
+            <span class="hours-day">Quinta</span><span class="hours-time">12h–15h &nbsp; 19h–23h</span>
+            <span class="hours-day">Sexta</span><span class="hours-time">12h–15h &nbsp; 19h–23h</span>
+            <span class="hours-day">Sábado</span><span class="hours-time">12h–15h &nbsp; 19h–23h</span>
+            <span class="hours-day">Domingo</span><span class="hours-time">12h–15h &nbsp; 19h–23h</span>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h3>Contacto</h3>
+          <a href="tel:+351214820348">+351 214 820 348</a>
+        </div>
+
+        <div class="info-block">
+          <h3>Pagamentos Aceites</h3>
+          <div class="payment-pills">
+            <span class="pill">💳 Cartão</span>
+            <span class="pill">📱 Contactless</span>
+            <span class="pill">💶 Numerário</span>
+            <span class="pill">MB Way</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="map-placeholder">
+          <div class="map-pin">📍</div>
+          <p class="map-address">Rua Alexandre Herculano 149A<br>Cascais</p>
+          <a
+            href="https://www.google.com/maps/search/Manjar+da+Vila+Cascais"
+            target="_blank"
+            class="map-link"
+          >Abrir no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservar">
+  <div class="container">
+    <p class="section-label">Reserve já</p>
+    <h2 class="section-title">Garanta a sua mesa</h2>
+    <p>O restaurante é pequeno e enche depressa — especialmente ao fim de semana. Recomendamos sempre reserva.</p>
+    <a href="https://www.thefork.com/restaurant/manjar-da-vila-cascais-r737547" target="_blank" class="reservation-btn">
+      Reservar via TheFork
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong style="color: var(--sand); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;">Manjar da Vila</strong></p>
+  <p style="margin-top: 0.5rem;">Rua Alexandre Herculano 149A · 2750-284 Cascais · <a href="tel:+351214820348">+351 214 820 348</a></p>
+  <p style="margin-top: 0.5rem; font-size: 0.72rem; opacity: 0.5;">© 2026 Manjar da Vila. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
